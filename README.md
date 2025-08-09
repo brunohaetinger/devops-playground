@@ -16,3 +16,17 @@ Tools used:
 5. Grafana
 6. Kind
 7. kubectl
+
+## Quick architecture (what we'll create)
+
+  - Local Kind cluster (Kind will use Podman as node provider).
+
+  - Local registry (registry:2) reachable at localhost:5000 to publish images built with Podman.
+
+  - Namespaces:
+
+    - prod — Kotlin app Pod + Prometheus
+    - demo — Kotlin app Pod + Prometheus
+    - shared — Jenkins Pod + Grafana Pod
+
+  - Deploy via Helm for Jenkins, Prometheus, Grafana; use OpenTofu as optional IaC wrapper.
