@@ -35,6 +35,16 @@ Tools used:
 
 1. Install prerequisites
 2. Create local registry
+  - create a directory for registry data
+    mkdir -p ~/local-registry/data
+
+  - start a registry container (podman)
+    podman run -d --name registry \
+      -p 5000:5000 \
+      -v ~/local-registry/data:/var/lib/registry:Z \
+      --restart=always \
+    docker.io/library/registry:2
+
 3. Create Kind cluster configured to use local regitry
 4. Build Kotlin API
 5. Kubernets Deployment manifest for Kotlin app
