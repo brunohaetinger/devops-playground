@@ -30,3 +30,13 @@ Tools used:
     - shared — Jenkins Pod + Grafana Pod
 
   - Deploy via Helm for Jenkins, Prometheus, Grafana; use OpenTofu as optional IaC wrapper.
+
+## Steps
+
+1. Install prerequisites
+2. Create local registry
+3. Create Kind cluster configured to use local regitry
+4. Build Kotlin API
+5. Kubernets Deployment manifest for Kotlin app
+6. Deploy Prometheus into Prod and Demo (Helm)
+7. Deploy Jenkins + Grafana into `shared` (Helm)
